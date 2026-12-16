@@ -22,9 +22,22 @@ def xem_hang_doi():
     return tong_trang
  
  
-def in_tiep(): 
-    pass 
- 
- 
-if __name__ == "__main__": 
+def in_tiep():
+    global giay_con
+    if not hang_doi:
+        return -1
+    lenh_dau = hang_doi[0]
+    if giay_con < lenh_dau["so_trang"]:
+        return -1
+    hang_doi.pop(0)
+    giay_con -= lenh_dau["so_trang"]
+    return lenh_dau["so_trang"] * GIA_TRANG
+
+
+if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
+    print("Gửi SV01 (5 trang):", gui_lenh_in("SV01", 5))
+    print("Gửi SV02 (10 trang):", gui_lenh_in("SV02", 10))
+    print("Tổng trang chờ:", xem_hang_doi())
+    print("Tiền in lệnh đầu:", in_tiep())
+    print("Giấy còn lại:", giay_con)
